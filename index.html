@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ohmstead – Electronic components</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f4;--surf:#fff;--ink:#14211c;--mute:#5d6e67;--line:#d3dcd8;--green:#1f5c46;--on-green:#f2f5f4;--gold:#d4a72c;--on-gold:#14211c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a15;--surf:#16251f;--ink:#e8efec;--mute:#93a69e;--line:#2a3d35;--green:#2e8a6a;--on-green:#fff}}
+:root[data-theme="dark"]{--bg:#0e1a15;--surf:#16251f;--ink:#e8efec;--mute:#93a69e;--line:#2a3d35;--green:#2e8a6a;--on-green:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--gold)}
+nav a{margin-right:18px;text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.cartbtn{background:var(--green);color:var(--on-green);border:0;border-radius:8px;padding:9px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mute);max-width:46ch;margin:18px 0 0}
+.calc{background:var(--green);color:var(--on-green);border-radius:16px;padding:24px}
+.calc h2{font-size:22px;margin-bottom:4px}
+.calc small{opacity:.8}
+.res{margin:18px 0}
+.res svg{width:100%;height:auto;display:block}
+.sels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sels label{font-size:13px;display:grid;gap:4px}
+select{width:100%;padding:8px 6px;border-radius:6px;border:1px solid transparent;font:inherit;font-size:14px;background:#f2f5f4;color:#14211c}
+.read{margin-top:16px;font:800 34px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.read span{font:500 15px "Instrument Sans",sans-serif;opacity:.85}
+section{padding:24px 0 48px}
+section>h2,.wrap>h2{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.tools input{flex:1 1 220px;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .pic{height:84px;border-radius:4px;background:var(--bg);display:grid;place-items:center}
+.card .pic svg{height:60px;width:auto}
+.card h3{font-size:19px;font-weight:700}
+.card .cat{color:var(--mute);font-size:14px}
+.specs{font-size:14px;color:var(--mute);margin:0;padding:0;list-style:none;border-top:1px solid var(--line);padding-top:8px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font:700 20px "Bricolage Grotesque",sans-serif}
+.add{background:var(--gold);color:var(--on-gold);border:0;border-radius:6px;padding:8px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.stock{font-size:13px;color:var(--green)}
+@media (prefers-color-scheme:dark){.stock{color:var(--gold)}}
+.empty{padding:32px;border:1px dashed var(--line);border-radius:6px;color:var(--mute);text-align:center;grid-column:1/-1}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding-top:28px}
+.perks h3{font-size:20px;margin-bottom:6px}
+.perks p{margin:0;color:var(--mute)}
+footer{background:var(--green);color:var(--on-green);padding:32px 0;margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);padding:22px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.line button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;text-decoration:underline}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.cbox{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:18px}
+.cbox h3{font-size:19px;margin-bottom:6px}
+.cbox p{margin:0;color:var(--mute)}
+.cbox a{color:var(--green);font-weight:600;word-break:break-all}
+@media (prefers-color-scheme:dark){.cbox a{color:var(--gold)}}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.perks{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#top">Ohm<i>stead</i></a>
+  <nav><a href="#parts">Parts</a><a href="#why">Why Ohmstead</a><a href="#contact">Contact</a></nav>
+  <button class="cartbtn" id="cartBtn" type="button">Cart (<span id="cnt">0</span>)</button>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <h1>The right part, ready to solder.</h1>
+    <p>Resistors, capacitors, microcontrollers and sensors for hobbyists and engineers. Every listing shows the specs you need to pick the right one.</p>
+  </div>
+  <div class="calc">
+    <h2>Resistor color code calculator</h2>
+    <small>Pick the four bands to read the value.</small>
+    <div class="res" aria-hidden="true">
+      <svg viewBox="0 0 320 90"><line x1="0" y1="45" x2="320" y2="45" stroke="#cfd6d3" stroke-width="5"/>
+      <rect x="60" y="14" width="200" height="62" rx="26" fill="#d9c7a1"/>
+      <rect x="92" y="14" width="16" height="62" id="b1"/><rect x="124" y="14" width="16" height="62" id="b2"/>
+      <rect x="156" y="14" width="16" height="62" id="b3"/><rect x="214" y="14" width="16" height="62" id="b4"/></svg>
+    </div>
+    <div class="sels">
+      <label>Band 1<select id="s1"></select></label>
+      <label>Band 2<select id="s2"></select></label>
+      <label>Multiplier<select id="s3"></select></label>
+      <label>Tolerance<select id="s4"></select></label>
+    </div>
+    <div class="read"><b id="val">–</b><span id="tol"></span></div>
+  </div>
+</div>
+</div>
+
+<section id="parts"><div class="wrap">
+  <h2>Shop parts</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search by name or spec, e.g. 3.3V" aria-label="Search parts">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="perks">
+    <div><h3>Specs up front</h3><p>Voltage, tolerance and package are on every card, so you don’t need to open a datasheet to compare.</p></div>
+    <div><h3>Genuine stock</h3><p>We buy from authorized distributors and test each batch before it ships.</p></div>
+    <div><h3>Small quantities welcome</h3><p>Order one part or a hundred. Packs are priced per piece, with no minimum order.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact us</h2>
+  <p style="color:var(--mute);max-width:56ch">Questions about a part, a bulk order or a datasheet? Email or call us and we’ll reply within one working day.</p>
+  <div class="cgrid">
+    <div class="cbox"><h3>Email</h3><p><a href="mailto:vanshchandpara@gmail.com">vanshchandpara@gmail.com</a></p></div>
+    <div class="cbox"><h3>Phone</h3><p><a href="tel:+919876543210">+91 98765 43210</a><br>Mon to Sat, 10 am to 7 pm</p></div>
+    <div class="cbox"><h3>Address</h3><p>Ohmstead Components<br>24, Shreeji Industrial Estate<br>Naroda GIDC, Ahmedabad<br>Gujarat 382330, India</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>Ohmstead</b><a href="mailto:vanshchandpara@gmail.com">vanshchandpara@gmail.com</a><span>Prices in ₹ and shown for demonstration.</span></div></footer>
+
+<dialog id="dlg"><h2 style="font-size:24px;margin-bottom:10px">Your cart</h2><div id="lines"></div>
+<p style="display:flex;justify-content:space-between;font-weight:600"><span>Total</span><span id="tot"></span></p>
+<form method="dialog" style="display:flex;gap:8px;justify-content:flex-end"><button class="chip">Keep shopping</button></form></dialog>
+
+<script>
+const cols=[["Black","#111",0],["Brown","#7b3f12",1],["Red","#d12a1f",2],["Orange","#f08a1c",3],["Yellow","#f2d21b",4],["Green","#2f9e44",5],["Blue","#2563c9",6],["Violet","#7a3fb3",7],["Grey","#8b8f94",8],["White","#fafafa",9]];
+const mult=[["Black ×1","#111",1],["Brown ×10","#7b3f12",10],["Red ×100","#d12a1f",100],["Orange ×1k","#f08a1c",1e3],["Yellow ×10k","#f2d21b",1e4],["Green ×100k","#2f9e44",1e5],["Blue ×1M","#2563c9",1e6],["Gold ×0.1","#c9a227",.1],["Silver ×0.01","#c0c4c8",.01]];
+const tols=[["Brown ±1%","#7b3f12",1],["Red ±2%","#d12a1f",2],["Gold ±5%","#c9a227",5],["Silver ±10%","#c0c4c8",10]];
+const $=id=>document.getElementById(id);
+function fill(id,arr,def){$(id).innerHTML=arr.map((c,i)=>`<option value="${i}"${i===def?" selected":""}>${c[0]}</option>`).join("")}
+fill("s1",cols,1);fill("s2",cols,0);fill("s3",mult,2);fill("s4",tols,2);
+function fmt(o){if(o>=1e6)return +(o/1e6).toFixed(2)+" MΩ";if(o>=1e3)return +(o/1e3).toFixed(2)+" kΩ";return +o.toFixed(2)+" Ω"}
+function calc(){const a=cols[$("s1").value],b=cols[$("s2").value],m=mult[$("s3").value],t=tols[$("s4").value];
+$("b1").setAttribute("fill",a[1]);$("b2").setAttribute("fill",b[1]);$("b3").setAttribute("fill",m[1]);$("b4").setAttribute("fill",t[1]);
+$("val").textContent=fmt((a[2]*10+b[2])*m[2]);$("tol").textContent="±"+t[2]+"% tolerance"}
+["s1","s2","s3","s4"].forEach(i=>$(i).addEventListener("change",calc));calc();
+
+const P=[
+["Carbon film resistor kit","Resistors","600 pieces, 30 values, 1/4 W, ±5%",0.5,349,"r"],
+["1 kΩ metal film resistor","Resistors","1/4 W, ±1%, pack of 100",0.4,89,"r"],
+["100 µF electrolytic capacitor","Capacitors","25 V, radial, pack of 10",1.2,59,"c"],
+["100 nF ceramic capacitor","Capacitors","50 V, X7R, pack of 50",0.3,79,"c"],
+["Arduino Uno R3 compatible","Microcontrollers","ATmega328P, 5 V logic, USB-B",1,549,"m"],
+["ESP32 DevKit V1","Microcontrollers","Wi-Fi and Bluetooth, 3.3 V logic",1,449,"m"],
+["Raspberry Pi Pico","Microcontrollers","RP2040, 3.3 V logic, 2 MB flash",1,399,"m"],
+["DHT22 temperature sensor","Sensors","−40 to 80 °C, ±0.5 °C, 3.3–5 V",1,299,"s"],
+["HC-SR04 ultrasonic sensor","Sensors","2–400 cm range, 5 V",1,99,"s"],
+["5 mm red LED","LEDs","2 V forward, 20 mA, pack of 25",0.5,49,"l"],
+["WS2812B LED strip","LEDs","1 m, 60 LEDs, 5 V addressable",1,699,"l"],
+["1N4007 rectifier diode","Diodes and transistors","1 A, 1000 V, pack of 25",0.4,59,"d"],
+["2N2222 NPN transistor","Diodes and transistors","TO-92, 800 mA, pack of 20",0.4,69,"d"],
+["Half-size solderless breadboard","Tools","400 tie points, with jumper wires",1,149,"t"]];
+const ico={r:'<rect x="14" y="20" width="52" height="20" rx="9" fill="#d9c7a1"/><rect x="28" y="20" width="5" height="20" fill="#7b3f12"/><rect x="38" y="20" width="5" height="20" fill="#111"/><rect x="48" y="20" width="5" height="20" fill="#d12a1f"/><path d="M0 30h14M66 30h14" stroke="#8a9a94" stroke-width="3"/>',
+c:'<rect x="26" y="6" width="28" height="40" rx="5" fill="#2b5fa8"/><rect x="26" y="6" width="7" height="40" fill="#cfd6d3"/><path d="M34 46v12M46 46v12" stroke="#8a9a94" stroke-width="3"/>',
+m:'<rect x="14" y="8" width="52" height="44" rx="4" fill="#1f5c46"/><rect x="30" y="20" width="20" height="20" rx="2" fill="#222"/><path d="M14 16h-6M14 28h-6M14 40h-6M66 16h6M66 28h6M66 40h6" stroke="#d4a72c" stroke-width="3"/>',
+s:'<rect x="22" y="8" width="36" height="44" rx="4" fill="#3b7bd0"/><circle cx="40" cy="26" r="8" fill="#e9eef3"/><path d="M30 52v8M40 52v8M50 52v8" stroke="#8a9a94" stroke-width="3"/>',
+l:'<path d="M26 34V20a14 14 0 0 1 28 0v14z" fill="#e5483a"/><rect x="22" y="34" width="36" height="5" fill="#c43a2e"/><path d="M33 39v18M47 39v14" stroke="#8a9a94" stroke-width="3"/>',
+d:'<rect x="22" y="18" width="36" height="24" rx="3" fill="#222"/><rect x="48" y="18" width="6" height="24" fill="#cfd6d3"/><path d="M8 30h14M58 30h14" stroke="#8a9a94" stroke-width="3"/>',
+t:'<rect x="10" y="10" width="60" height="40" rx="4" fill="#e8e4d8" stroke="#8a9a94"/><g fill="#14211c"><circle cx="22" cy="22" r="2"/><circle cx="32" cy="22" r="2"/><circle cx="42" cy="22" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="22" cy="38" r="2"/><circle cx="32" cy="38" r="2"/><circle cx="42" cy="38" r="2"/><circle cx="52" cy="38" r="2"/></g>'};
+const cats=["All",...new Set(P.map(p=>p[1]))];let cat="All",cart={};
+$("chips").innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c==="All"}" data-c="${c}">${c}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;[...$("chips").children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("q").addEventListener("input",render);
+function render(){const q=$("q").value.toLowerCase().trim();
+const list=P.map((p,i)=>({p,i})).filter(({p})=>(cat==="All"||p[1]===cat)&&(p[0]+" "+p[2]).toLowerCase().includes(q));
+$("grid").innerHTML=list.length?list.map(({p,i})=>`<article class="card"><div class="pic"><svg viewBox="0 0 80 64" aria-hidden="true">${ico[p[5]]}</svg></div><div><h3>${p[0]}</h3><div class="cat">${p[1]}</div></div><ul class="specs"><li>${p[2]}</li></ul><div class="stock">In stock</div><div class="buy"><span class="price">₹${p[4]}</span><button class="add" type="button" data-i="${i}">Add to cart</button></div></article>`).join(""):`<div class="empty">No parts match “${q.replace(/</g,"&lt;")}”. Clear the search or choose another category.</div>`}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const i=b.dataset.i;cart[i]=(cart[i]||0)+1;count();b.textContent="Added";setTimeout(()=>b.textContent="Add to cart",900)});
+function count(){$("cnt").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function lines(){const k=Object.keys(cart);$("lines").innerHTML=k.length?k.map(i=>`<div class="line"><span>${cart[i]} × ${P[i][0]}</span><span>₹${cart[i]*P[i][4]} <button type="button" data-r="${i}">Remove</button></span></div>`).join(""):'<p style="color:var(--mute)">Your cart is empty. Add a part to get started.</p>';
+$("tot").textContent="₹"+k.reduce((s,i)=>s+cart[i]*P[i][4],0)}
+$("cartBtn").addEventListener("click",()=>{lines();$("dlg").showModal()});
+$("lines").addEventListener("click",e=>{const r=e.target.dataset.r;if(r){delete cart[r];count();lines()}});
+render();
+</script>
+</body>
+</html>
